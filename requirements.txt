@@ -1,0 +1,8 @@
+python-dotenv
+pydantic
+fastapi
+uvicorn
+requests
+pytest
+anthropic
+openai

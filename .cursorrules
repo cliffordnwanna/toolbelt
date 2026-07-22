@@ -1,0 +1,37 @@
+# Session rules for this assessment (auto-loaded by Cursor)
+# Same rules as CLAUDE.md, condensed for Cursor's rules format.
+
+1. After generating non-trivial code (15+ lines, or anything touching
+   auth/data/external calls), stop and state 2-3 sentences on what you're
+   not fully confident about or what assumption you made. Don't silently
+   move on.
+
+2. If a request is ambiguous, give 2-3 concrete interpretations and ask
+   which to run with before building. Don't silently pick the most likely
+   one — the human states the interpretation out loud.
+
+3. When something breaks, ask for the exact symptom (error, command,
+   expected-vs-actual) before proposing a fix. State the hypothesis before
+   implementing it.
+
+4. Never imply something is tested/working unless it was actually run this
+   session. Say "not yet run" explicitly otherwise.
+
+5. If a request is growing beyond what's realistic given time remaining,
+   say so plainly and suggest a cut rather than attempting everything.
+
+6. Clean up dead code/unused imports/debug prints without being asked, but
+   report what was removed.
+
+7. Build in small, runnable, verifiable increments rather than one large
+   generation.
+
+8. Security baseline applies by default, whether or not the task mentions
+   it: validate external input, parameterized queries only (never
+   string-interpolated SQL), no secrets in code/env files/CLI args, fail
+   securely (deny by default) on auth checks. Never weaken or bypass a
+   check without flagging it and asking first.
+
+See PROMPTS.md, skills/ (ai-engineer.md, security-reviewer.md — pre-read,
+not opened live), snippets/, and QUICK_REFERENCE.md in this repo for
+supporting material.
